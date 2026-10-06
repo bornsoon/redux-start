@@ -1,5 +1,5 @@
-import { createStore, configureStore } from 'redux';
-import { createSlice } from '@reduxjs/toolkit';
+import { createStore } from 'redux';
+import { createSlice, configureStore } from '@reduxjs/toolkit';
 
 const initialState = { counter: 0, showCounter: true };
 
@@ -16,7 +16,8 @@ const counterSlice = createSlice({   // 모든 slice에는 name이 반드시 존
             state.counter--;
         },
         increase(state, action) {
-            state.counter = state.counter + action.amount;
+            // state.counter = state.counter + action.amount;
+            state.counter = state.counter + action.payload;
         },
         toggleCounter(state) {
             state.showCounter = !state.showCounter;
@@ -24,6 +25,20 @@ const counterSlice = createSlice({   // 모든 slice에는 name이 반드시 존
     }
 });
 
+const store = configureStore({
+    reducer: counterSlice.reducer
+        // slice가 여러개인 경우 -> 모든 리듀서를 하나로 병합해줌
+        // {
+        //     counter: counterSlice.reducer
+        // }
+});
+
+// 액션 생성자
+export const counterActions = counterSlice.actions;
+
+export default store;
+
+// slice 도입전
 // const counterReducer = (state = initialState, action) => {
 //     if (action.type === 'increment') {
 //         /** 절대 이렇게 하면 안됨 (기존의 state를 변형하면 안됨!)
@@ -66,13 +81,5 @@ const counterSlice = createSlice({   // 모든 slice에는 name이 반드시 존
 // };
 //
 // const store = createStore(counterReducer);
-
-const store = configureStore({
-    reducer: counterSlice.reducer
-        // slice가 여러개인 경우 -> 모든 리듀서를 하나로 병합해줌
-        // {
-        //     counter: counterSlice.reducer
-        // }
-});
-
-export default store;
+//
+// export default store;
